@@ -6,7 +6,9 @@ class ApplicationController < ActionController::Base
   helper_method :body_classes
 
   def switch_locale(&action)
-    locale = params[:locale] || I18n.default_locale
+    locale = params[:locale].presence || I18n.default_locale
+    raise ActionController::RoutingError, "Unsupported locale" unless I18n.locale_available?(locale)
+
     I18n.with_locale(locale, &action)
   end
 

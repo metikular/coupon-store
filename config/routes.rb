@@ -3,7 +3,7 @@ Rails.application.routes.draw do
 
   root to: redirect("/en/pages/home")
 
-  scope "/:locale" do
+  scope "/:locale", locale: Regexp.union(I18n.available_locales.map(&:to_s)) do
     get "/pages/:id", to: "pages#show", as: :page
 
     resource :user, only: %i[show edit update destroy] do
