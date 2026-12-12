@@ -2,11 +2,6 @@ default: &default
   dispatchers:
     - polling_interval: 1
       batch_size: 500
-      recurring_tasks:
-        expiration_notifier_job:
-          class: ExpirationNotifierJob
-          args: []
-          schedule: '0 9 * * *'
 
   workers:
     - queues: "*"
