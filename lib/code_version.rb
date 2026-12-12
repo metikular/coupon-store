@@ -2,20 +2,8 @@
 
 require "open3"
 
-# The version shown in the footer. Sources, in order of precedence:
-#
-# 1. CODE_VERSION: set by the release workflow (Docker Hub images) to the
-#    image tag, e.g. "metikular/coupon-store:v3.0.0". The tag is shown.
-# 2. REVISION file in the app root: written by the Dockerfile at build time
-#    from the GIT_SHA build arg, or from the .git directory in the build context.
-# 3. GIT_SHA, GIT_REV (Dokku), SOURCE_COMMIT (Coolify) or SOURCE_VERSION
-#    (Heroku-style) environment variables.
-# 4. `git rev-parse` in the app root (checkouts that include .git).
-#
-# Returns nil if none of them is available; the footer then shows no version.
 module CodeVersion
-  # Older images set this as the default when no CODE_VERSION was given.
-  PLACEHOLDER = "development"
+  LEGACY_DOCKERFILE_DEFAULT_VERSION = "development"
   SHA_ENV_VARS = %w[GIT_SHA GIT_REV SOURCE_COMMIT SOURCE_VERSION].freeze
   SHORT_SHA_LENGTH = 7
 
@@ -27,7 +15,7 @@ module CodeVersion
     end
 
     def compute(env: ENV, root: Rails.root)
-      from_tag(env["CODE_VERSION"]) ||
+      from_image_tags(env["CODE_VERSION"]) ||
         from_revision_file(root.join("REVISION")) ||
         from_env(env) ||
         from_git(root)
@@ -39,14 +27,15 @@ module CodeVersion
 
     private
 
-    # The release workflow passes the docker/metadata-action tags, which may be
-    # quoted and contain several tags ("'metikular/coupon-store:v3.0.0"); the
-    # first one wins.
-    def from_tag(tag)
-      tag = tag.to_s.delete("'\"").split.first
-      return if tag.blank? || tag == PLACEHOLDER
+    def from_image_tags(image_tags)
+      image_tag = first_unquoted(image_tags)
+      return if image_tag.blank? || image_tag == LEGACY_DOCKERFILE_DEFAULT_VERSION
 
-      tag.split(":").last
+      image_tag.split(":").last
+    end
+
+    def first_unquoted(list)
+      list.to_s.delete("'\"").split.first
     end
 
     def from_revision_file(path)

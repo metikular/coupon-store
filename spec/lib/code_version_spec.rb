@@ -27,7 +27,6 @@ RSpec.describe CodeVersion do
       end
 
       it "handles the quoted value the workflow actually produces" do
-        # docker inspect metikular/coupon-store:v3.0.0-rc1
         expect(compute("CODE_VERSION" => "'metikular/coupon-store:v3.0.0-rc1")).to eq "v3.0.0-rc1"
       end
 
