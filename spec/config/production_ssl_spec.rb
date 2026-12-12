@@ -9,9 +9,9 @@ RSpec.describe "production SSL configuration" do
     result = {
       assume_ssl: Rails.application.config.assume_ssl,
       force_ssl: Rails.application.config.force_ssl,
-      responses: ["/up", "/"].to_h do |path|
+      responses: ["/up", "/en/pages/home"].to_h do |path|
         status, headers, _body = Rails.application.call(Rack::MockRequest.env_for("http://coupons.example.com\#{path}", "HTTP_HOST" => "coupons.example.com"))
-        [path, {status: status, hsts: headers["strict-transport-security"], location: headers["location"]}]
+        [path, {status: status, hsts: headers["strict-transport-security"], location: headers["location"], set_cookie: Array(headers["set-cookie"]).join("\\n")}]
       end
     }
     puts "RESULT:" + JSON.generate(result)
@@ -28,31 +28,54 @@ RSpec.describe "production SSL configuration" do
     output, status = Open3.capture2e(env, "bin/rails", "runner", script, chdir: Rails.root.to_s)
     expect(status).to be_success, output
 
-    JSON.parse(output.lines.find { |line| line.start_with?("RESULT:") }.delete_prefix("RESULT:"), symbolize_names: true)
+    result_line = output.lines.find { |line| line.start_with?("RESULT:") }
+    expect(result_line).not_to be_nil, output
+
+    JSON.parse(result_line.delete_prefix("RESULT:"), symbolize_names: true)
   end
 
-  context "without FORCE_SSL (default)" do
-    subject(:result) { boot_production(script, {}) }
+  def home(result)
+    result[:responses][:"/en/pages/home"]
+  end
 
-    it "assumes SSL, sends HSTS and never redirects, so a proxy without X-Forwarded-Proto cannot loop" do
+  def health_check(result)
+    result[:responses][:"/up"]
+  end
+
+  shared_examples "HTTPS only" do
+    it "treats plain HTTP requests as HTTPS, sends HSTS and marks the session cookie Secure" do
       expect(result).to include(assume_ssl: true, force_ssl: true)
 
-      expect(result[:responses][:/]).to include(status: 301, location: "https://coupons.example.com/en/pages/home")
-      expect(result[:responses][:/][:hsts]).to eq "max-age=31536000"
+      expect(home(result)).to include(status: 200, location: nil, hsts: "max-age=31536000")
+      expect(home(result)[:set_cookie]).to match(/_session=.*; secure/i)
 
-      expect(result[:responses][:"/up"]).to include(status: 200, location: nil)
-      expect(result[:responses][:"/up"][:hsts]).to eq "max-age=31536000"
+      expect(health_check(result)).to include(status: 200, location: nil, hsts: "max-age=31536000")
     end
+  end
+
+  context "without FORCE_SSL" do
+    subject(:result) { boot_production(script, {}) }
+
+    include_examples "HTTPS only"
+  end
+
+  context "with an empty FORCE_SSL" do
+    subject(:result) { boot_production(script, {"FORCE_SSL" => ""}) }
+
+    include_examples "HTTPS only"
   end
 
   context "with FORCE_SSL=false" do
     subject(:result) { boot_production(script, {"FORCE_SSL" => "false"}) }
 
-    it "serves plain HTTP without HSTS" do
+    it "serves plain HTTP without HSTS and without Secure cookies" do
       expect(result).to include(assume_ssl: false, force_ssl: false)
 
-      expect(result[:responses][:/]).to include(status: 301, location: "http://coupons.example.com/en/pages/home", hsts: nil)
-      expect(result[:responses][:"/up"]).to include(status: 200, hsts: nil)
+      expect(home(result)).to include(status: 200, location: nil, hsts: nil)
+      expect(home(result)[:set_cookie]).to match(/_session=/)
+      expect(home(result)[:set_cookie]).not_to match(/; secure/i)
+
+      expect(health_check(result)).to include(status: 200, location: nil, hsts: nil)
     end
   end
 end
