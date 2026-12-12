@@ -11,7 +11,7 @@ input[type="text"], input[type="email"], input[type="password"], input[type="dat
 }
 
 input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, textarea:focus {
-  @apply outline outline-primary outline-offset-0 border-0;
+  @apply outline-2 outline-primary outline-offset-0 border-0;
 }
 
 select {
