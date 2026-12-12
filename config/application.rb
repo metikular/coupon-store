@@ -49,5 +49,10 @@ module CouponStore
       protocol: :https
     }
     config.action_controller.default_url_options = config.action_mailer.default_url_options
+
+    # Badges are served as uploaded; no variants/previews are generated and
+    # neither image_processing nor ruby-vips/mini_magick is installed. Disabling
+    # the variant processor also skips Active Storage image analysis of uploads.
+    config.active_storage.variant_processor = :disabled
   end
 end
