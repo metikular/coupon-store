@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users
 
+  # Liveness probe for load balancers, uptime monitors and container health checks.
+  # Returns 200 if the app boots without exceptions, otherwise 500.
+  get "up", to: "rails/health#show", as: :rails_health_check
+
   root to: redirect("/en/pages/home")
 
   scope "/:locale" do
