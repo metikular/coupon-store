@@ -1,7 +1,7 @@
 = turbo_frame_tag :charges do
   .flex.flex-col.gap-4
     - @charges.each do |charge|
-      .rounded.bg-white.dark:bg-dark-white.shadow.p-4.grid.grid-cols-3.gap-4{ id: dom_id(charge) }
+      .rounded-sm.bg-white.dark:bg-dark-white.shadow-sm.p-4.grid.grid-cols-3.gap-4{ id: dom_id(charge) }
         %div= simple_format charge.note
         .text-right= humanized_money charge.amount
         .flex.flex-wrap.gap-2.justify-end

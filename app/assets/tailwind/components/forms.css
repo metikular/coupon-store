@@ -7,7 +7,7 @@ label {
 }
 
 input[type="text"], input[type="email"], input[type="password"], input[type="datetime-local"], input[type="date"], textarea {
-  @apply rounded shadow border-none w-full bg-white dark:bg-dark-white;
+  @apply rounded-sm shadow-sm border-none w-full bg-white dark:bg-dark-white;
 }
 
 input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, textarea:focus {
@@ -15,7 +15,7 @@ input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focu
 }
 
 select {
-  @apply border-none w-full shadow bg-white dark:bg-dark-white;
+  @apply border-none w-full shadow-sm bg-white dark:bg-dark-white;
 }
 
 .hint {

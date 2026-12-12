@@ -5,7 +5,7 @@
 
   .flex.flex-col.gap-4
     - BarcodeHelper::TYPES.without(:none).each do |barcode_type|
-      .rounded.bg-white.dark:bg-dark-white.shadow.p-4.pr-1.flex.justify-between
+      .rounded-sm.bg-white.dark:bg-dark-white.shadow-sm.p-4.pr-1.flex.justify-between
         .flex.flex-col.gap-2
           - barcode = capture do
             - barcode_svg object.code, barcode_type
