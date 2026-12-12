@@ -31,21 +31,15 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
-  # HTTPS. The app is meant to run behind a TLS-terminating reverse proxy.
-  # FORCE_SSL (default "true") controls both settings below; set FORCE_SSL=false
-  # when serving the app over plain HTTP (e.g. a self-hosted instance on a LAN).
   force_ssl = ActiveModel::Type::Boolean.new.cast(ENV.fetch("FORCE_SSL", "true"))
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
-  # Every request is treated as HTTPS, even if the proxy does not send
-  # X-Forwarded-Proto, so force_ssl below can never cause a redirect loop.
   config.assume_ssl = force_ssl
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = force_ssl
 
-  # Skip http-to-https redirect for the default health check endpoint, and send
-  # HSTS for this host only (not for subdomains).
+  # Skip http-to-https redirect for the default health check endpoint.
   config.ssl_options = {
     redirect: {exclude: ->(request) { request.path == "/up" }},
     hsts: {expires: 365.days, subdomains: false}

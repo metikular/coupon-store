@@ -3,10 +3,6 @@
 require "json"
 require "open3"
 
-# Boots the app in the production environment in a subprocess (the SSL
-# middleware is configured at boot, so it cannot be toggled inside the test
-# process) and sends plain-HTTP requests without X-Forwarded-Proto through the
-# full middleware stack, as a reverse proxy might.
 RSpec.describe "production SSL configuration" do
   script = <<~RUBY
     require "rack/mock"
