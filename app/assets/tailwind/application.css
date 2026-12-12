@@ -3,17 +3,14 @@
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 
-/* Former Tailwind v3 component files. Kept in the components layer so utilities can still override them. */
 @import "./components/forms.css" layer(components);
 @import "./components/search.css" layer(components);
 @import "./components/user_menu.css" layer(components);
 @import "./components/barcode_scanner.css" layer(components);
 
-/* Migrated from config/tailwind.config.js (Tailwind v3). Slate values are the v3 hex values, so colors do not change. */
 @theme {
   --font-sans: "Inter var", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* Normal colors */
   --color-primary: #FCE57C;
   --color-primary-dark: #FFD200;
   --color-grey-foreground: #777777;
@@ -22,24 +19,19 @@
   --color-grey-support: #cccccc;
   --color-danger: #ff8a8a;
 
-  /* Colors for dark mode (dark mode follows prefers-color-scheme, the v4 default, same as v3 darkMode: 'media') */
   --color-dark-primary: #FCE57C;
   --color-dark-primary-dark: #FFD200;
-  --color-dark-grey-foreground: #f8fafc; /* slate-50 */
-  --color-dark-grey-background: #64748b; /* slate-500 */
-  --color-dark-grey-page: #475569; /* slate-600 */
-  --color-dark-grey-support: #e2e8f0; /* slate-200 */
+  --color-dark-grey-foreground: #f8fafc;
+  --color-dark-grey-background: #64748b;
+  --color-dark-grey-page: #475569;
+  --color-dark-grey-support: #e2e8f0;
   --color-dark-danger: #ff8a8a;
-  --color-dark-white: #334155; /* slate-700 */
-  --color-dark-black: #f8fafc; /* slate-50 */
-  --color-dark-gray-50: #475569; /* slate-600 */
-  --color-dark-gray-100: #64748b; /* slate-500 */
+  --color-dark-white: #334155;
+  --color-dark-black: #f8fafc;
+  --color-dark-gray-50: #475569;
+  --color-dark-gray-100: #64748b;
 }
 
-/*
-  v3 compatibility (from the official upgrade guide): in v4 the default border color is currentColor
-  and the placeholder color is derived from the text color. Keep the v3 defaults.
-*/
 @layer base {
   *,
   ::after,
