@@ -18,6 +18,31 @@ RSpec.describe "homepage" do
       expect(page).not_to have_link I18n.t("footer.data_privacy")
     end
 
+    context "with a code version" do
+      before do
+        allow(CodeVersion).to receive(:current).and_return("abc1234")
+      end
+
+      it "shows it in the footer" do
+        visit root_path
+
+        expect(page).to have_css "footer", text: "abc1234"
+      end
+    end
+
+    context "without a code version" do
+      before do
+        allow(CodeVersion).to receive(:current).and_return(nil)
+      end
+
+      it "does not show the 'development' placeholder" do
+        visit root_path
+
+        expect(page).to have_css "h1", text: I18n.t("pages.home.title")
+        expect(page).not_to have_css "footer", text: "development"
+      end
+    end
+
     context "with a data privacy" do
       before do
         allow_any_instance_of(ActionView::LookupContext).to receive(:exists?).with("data_privacy", "pages").and_return(true)

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module VersionHelper
-  def code_version_from_tag(tag)
-    tag.split(":").last
+  def code_version
+    CodeVersion.current
   end
 end
