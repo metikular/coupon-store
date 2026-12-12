@@ -55,9 +55,9 @@ en:
         description: Different barcodes are supported for both coupons and loyalty cards.
       open_source_and_self_hostable: Open source and self hostable
       self_hostable:
-        introduction_html: Coupon is open source and can be self hosted. You can install it yourself or use <code>docker-compose</code> as desribed below.
+        introduction_html: Coupon is open source and can be self hosted. You can install it yourself or use <code>docker-compose</code> as described below.
         start_application: 'Start the application:'
-        download: 'Checkout or download %{link}'
+        download: 'Check out or download %{link}'
   actions:
     sign_in: Sign in
     sign_up: Sign up
