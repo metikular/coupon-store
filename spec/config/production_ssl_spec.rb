@@ -56,13 +56,13 @@ RSpec.describe "production SSL configuration" do
   context "without FORCE_SSL" do
     subject(:result) { boot_production(script, {}) }
 
-    include_examples "HTTPS only"
+    it_behaves_like "HTTPS only"
   end
 
   context "with an empty FORCE_SSL" do
     subject(:result) { boot_production(script, {"FORCE_SSL" => ""}) }
 
-    include_examples "HTTPS only"
+    it_behaves_like "HTTPS only"
   end
 
   context "with FORCE_SSL=false" do
