@@ -69,6 +69,7 @@ DATABASE_URL=sqlite3:db/development.sqlite3 bundle exec rspec
     DATABASE_URL=sqlite3:db/development.sqlite3
     ```
 
+- `FORCE_SSL`: defaults to `true`. The app expects to be served over HTTPS by a TLS-terminating reverse proxy: it treats every request as HTTPS, sends a `Strict-Transport-Security` header (HSTS, 1 year) and marks cookies as `Secure`. Set `FORCE_SSL=false` if you access the app over plain HTTP, otherwise browsers will not keep the session cookie and you cannot sign in.
 - `CURRENCY`: An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#List_of_ISO_4217_currency_codes) currency code to use as default currency. Defaults to `xts`, which is a currency reserved for testing.
 
 ## Similar projects
