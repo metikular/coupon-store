@@ -8,6 +8,14 @@ RSpec.describe CodeVersion do
 
   after { FileUtils.remove_entry(root) }
 
+  around do |example|
+    ceiling = ENV["GIT_CEILING_DIRECTORIES"]
+    ENV["GIT_CEILING_DIRECTORIES"] = root.realpath.dirname.to_s
+    example.run
+  ensure
+    ENV["GIT_CEILING_DIRECTORIES"] = ceiling
+  end
+
   def compute(env = {})
     described_class.compute(env:, root:)
   end
@@ -80,7 +88,7 @@ RSpec.describe CodeVersion do
     context "with a git checkout" do
       before do
         git("init", "-q")
-        git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-q", "--allow-empty", "-m", "test")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "test")
       end
 
       it "returns the short SHA of HEAD" do

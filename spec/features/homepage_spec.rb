@@ -26,7 +26,7 @@ RSpec.describe "homepage" do
       it "shows it in the footer" do
         visit root_path
 
-        expect(page).to have_css "footer", text: "abc1234"
+        expect(page).to have_css "footer #code-version", text: "abc1234"
       end
     end
 
@@ -35,11 +35,11 @@ RSpec.describe "homepage" do
         allow(CodeVersion).to receive(:current).and_return(nil)
       end
 
-      it "does not show the 'development' placeholder" do
+      it "renders the footer without a version line" do
         visit root_path
 
-        expect(page).to have_css "h1", text: I18n.t("pages.home.title")
-        expect(page).not_to have_css "footer", text: "development"
+        expect(page).to have_css "footer", text: I18n.t("footer.made_by_metikular")
+        expect(page).not_to have_css "#code-version"
       end
     end
 

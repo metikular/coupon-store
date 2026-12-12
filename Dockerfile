@@ -19,11 +19,9 @@ ARG GIT_SHA
 COPY . /app
 RUN if [ -n "$GIT_SHA" ]; then \
       echo "$GIT_SHA" > REVISION; \
-    elif git rev-parse HEAD > REVISION.tmp 2>/dev/null; then \
-      mv REVISION.tmp REVISION; \
-    fi; \
-    rm -f REVISION.tmp; \
-    echo "REVISION: $(cat REVISION 2>/dev/null || echo none)"
+    else \
+      git rev-parse HEAD > REVISION 2>/dev/null || rm -f REVISION; \
+    fi
 RUN bin/rails assets:precompile
 
 COPY entrypoint.sh /usr/bin/
