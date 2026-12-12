@@ -22,7 +22,7 @@ Bundler.require(*Rails.groups)
 module CouponStore
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.2
+    config.load_defaults 8.1
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
@@ -49,5 +49,10 @@ module CouponStore
       protocol: :https
     }
     config.action_controller.default_url_options = config.action_mailer.default_url_options
+
+    # Badges are served as uploaded; no variants/previews are generated and
+    # neither image_processing nor ruby-vips/mini_magick is installed. Disabling
+    # the variant processor also skips Active Storage image analysis of uploads.
+    config.active_storage.variant_processor = :disabled
   end
 end
