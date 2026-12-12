@@ -1,4 +1,4 @@
-FROM ruby:3.3.4
+FROM ruby:3.3.14
 
 RUN apt-get update -qq && apt-get install -y postgresql-client python3-full
 RUN python3 -m venv /opt/apprise && /opt/apprise/bin/pip install apprise && ln -s /opt/apprise/bin/apprise /usr/bin/apprise
