@@ -11,8 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Docker images are no longer published for `linux/arm/v7` (32-bit ARM). Images for `linux/amd64` and `linux/arm64` are still available.
-- Upgrade to Tailwind CSS v4. If you added your own `app/views/pages/data_privacy.html.haml`, check the classes it uses against the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide), for example `shadow` → `shadow-sm` and `rounded` → `rounded-sm`.
+- Upgrade to Tailwind CSS v4. It requires Safari 16.4, Chrome 111, Firefox 128 or newer. If you added your own `app/views/pages/data_privacy.html.haml`, check the classes it uses against the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide), for example `shadow-sm` → `shadow-xs`, `rounded-sm` → `rounded-xs` and `outline-none` → `outline-hidden`.
+
+### Fixed
+
+- In dark mode, select boxes and text areas (for example the barcode type and the note of a redemption) were white with light text. They now look like the other form fields.
+
+### Removed
+
+- Docker images are no longer published for `linux/arm/v7` (32-bit ARM). If you run the app on 32-bit ARM, you will not get updated images. Images for `linux/amd64` and `linux/arm64` are still available.
 
 ## [3.0.0-rc1] - 2025-06-25
 
