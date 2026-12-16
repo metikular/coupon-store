@@ -17,8 +17,6 @@
   --color-gray-100: #f3f4f6;
   --color-gray-200: #e5e7eb;
   --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-blue-600: #2563eb;
 
   --color-primary: #FCE57C;
   --color-primary-dark: #FFD200;
@@ -89,7 +87,7 @@
     @apply text-xl mt-4;
   }
 
-  button, input[type="submit"] {
+  button:not(:disabled), input[type="submit"]:not(:disabled) {
     @apply cursor-pointer;
   }
 
