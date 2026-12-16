@@ -1,6 +1,3 @@
-# Recurring tasks for solid_queue's scheduler (loaded by the supervisor that
-# `bin/jobs` or the puma `solid_queue` plugin starts).
-# See https://github.com/rails/solid_queue#recurring-tasks
 default: &default
   expiration_notifier_job:
     class: ExpirationNotifierJob

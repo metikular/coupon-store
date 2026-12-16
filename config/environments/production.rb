@@ -42,7 +42,6 @@ Rails.application.configure do
   config.ssl_options = {hsts: {expires: 365.days, subdomains: false}}
 
   # Log to STDOUT with the current request id as a default log tag.
-  # Keeps the timestamped ::Logger::Formatter format used before the Rails 8 upgrade.
   config.log_tags = [:request_id]
   config.logger = ActiveSupport::Logger.new($stdout)
     .tap { |logger| logger.formatter = ::Logger::Formatter.new }
@@ -70,8 +69,6 @@ Rails.application.configure do
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
-
-  # Host for links generated in mailer templates is set from ENV["HOST"] in config/application.rb.
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {

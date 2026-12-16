@@ -21,8 +21,6 @@ RSpec.describe "destroy coupons" do
     expect { coupon.reload }.to raise_error(ActiveRecord::RecordNotFound)
   end
 
-  # The delete link uses `data-method` and `data-confirm`, which are handled by
-  # rails-ujs in the browser.
   context "with JavaScript", :js do
     it "asks for confirmation and deletes the coupon" do
       visit coupon_path(coupon, locale: :en)
