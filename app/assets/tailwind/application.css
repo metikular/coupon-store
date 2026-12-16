@@ -54,6 +54,14 @@
   textarea::placeholder {
     color: var(--color-gray-400);
   }
+
+  ::file-selector-button {
+    border: revert;
+    padding: revert;
+    color: revert;
+    background-color: revert;
+    border-radius: revert;
+  }
 }
 
 @layer components {
