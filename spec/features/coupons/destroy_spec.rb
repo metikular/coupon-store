@@ -20,4 +20,28 @@ RSpec.describe "destroy coupons" do
     expect(page).to have_current_path coupons_path(locale: :en)
     expect { coupon.reload }.to raise_error(ActiveRecord::RecordNotFound)
   end
+
+  context "with JavaScript", :js do
+    it "asks for confirmation and deletes the coupon" do
+      visit coupon_path(coupon, locale: :en)
+
+      accept_confirm(I18n.t("coupons.show.delete_confirmation")) do
+        click_on I18n.t("coupons.show.delete")
+      end
+
+      expect(page).to have_current_path coupons_path(locale: :en)
+      expect(Coupon.exists?(coupon.id)).to be false
+    end
+
+    it "keeps the coupon when the confirmation is dismissed" do
+      visit coupon_path(coupon, locale: :en)
+
+      dismiss_confirm(I18n.t("coupons.show.delete_confirmation")) do
+        click_on I18n.t("coupons.show.delete")
+      end
+
+      expect(page).to have_current_path coupon_path(coupon, locale: :en)
+      expect(Coupon.exists?(coupon.id)).to be true
+    end
+  end
 end

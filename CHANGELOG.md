@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+**Breaking change:** The app now expects to be served over HTTPS (`FORCE_SSL` defaults to `true`): it sends an HSTS header and marks cookies as `Secure`. If you access the app over plain HTTP, set `FORCE_SSL=false`, otherwise you cannot sign in.
+
 ### Changed
 
 - Upgrade to Tailwind CSS v4. If you added your own `app/views/pages/data_privacy.html.haml`, check the classes it uses against the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide), for example `shadow` → `shadow-sm` and `rounded` → `rounded-sm`.
