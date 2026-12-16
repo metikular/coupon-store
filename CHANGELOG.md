@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Docker images are no longer published for `linux/arm/v7` (32-bit ARM). Images for `linux/amd64` and `linux/arm64` are still available.
 - Upgrade to Tailwind CSS v4. If you added your own `app/views/pages/data_privacy.html.haml`, check the classes it uses against the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide), for example `shadow` → `shadow-sm` and `rounded` → `rounded-sm`.
 
 ## [3.0.0-rc1] - 2025-06-25
