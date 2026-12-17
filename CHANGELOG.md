@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Upgrade to Rails 8.1 and load the Rails 8.1 framework defaults. The error pages (for example 404 and 500) use the new Rails design.
-- Upgrade to Ruby 3.3.14. The Docker image already uses it. If you run the app without Docker, install Ruby 3.3.14.
+- Upgrade to Ruby 4.0.10. The Docker image already uses it. If you run the app without Docker, install Ruby 4.0.10.
 - Upgrade to Tailwind CSS v4. It requires Safari 16.4, Chrome 111, Firefox 128 or newer. If you added your own `app/views/pages/data_privacy.html.haml`, check the classes it uses against the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide), for example `shadow-sm` → `shadow-xs`, `rounded-sm` → `rounded-xs` and `outline-none` → `outline-hidden`.
 - The app no longer bundles the Inter font and uses Tailwind CSS's default sans-serif font stack, which prefers the system font of your operating system.
 - Background jobs run inside the web server process (Puma), so `rails server` also processes jobs, for example the daily expiration notifications. You do not need a separate `bin/jobs` process.
