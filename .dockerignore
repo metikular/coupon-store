@@ -32,8 +32,8 @@
 /test/
 /.rspec
 
-.DS_Store
-*.swp
-*~
+**/.DS_Store
+**/*.swp
+**/*~
 /.idea/
 /.vscode/

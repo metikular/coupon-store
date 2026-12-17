@@ -22,7 +22,11 @@ RSpec.describe VersionHelper do
     expect(code_version_for("metikular/coupon-store:v3.0.0")).to eq "v3.0.0"
   end
 
-  it "handles the quoted value of the release workflow" do
+  it "handles a quoted image reference" do
+    expect(code_version_for("'metikular/coupon-store:v3.0.0'")).to eq "v3.0.0"
+  end
+
+  it "handles the release workflow value cut off after the first of several tags" do
     expect(code_version_for("'metikular/coupon-store:v3.0.0-rc1")).to eq "v3.0.0-rc1"
   end
 
