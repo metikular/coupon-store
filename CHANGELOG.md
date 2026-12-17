@@ -9,18 +9,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Breaking change:** The app now expects to be served over HTTPS (`FORCE_SSL` defaults to `true`): it sends an HSTS header and marks cookies as `Secure`. If you access the app over plain HTTP, set `FORCE_SSL=false`, otherwise you cannot sign in.
 
+### Added
+
+- Health check endpoint at `/up`. It returns `200` when the app has booted and needs no sign-in, so you can use it for uptime monitoring or a Docker health check. In production, requests to it are not logged.
+
 ### Changed
 
+- Upgrade to Rails 8.1 and load the Rails 8.1 framework defaults. The error pages (for example 404 and 500) use the new Rails design.
+- Upgrade to Ruby 3.3.14. The Docker image already uses it. If you run the app without Docker, install Ruby 3.3.14.
 - Upgrade to Tailwind CSS v4. It requires Safari 16.4, Chrome 111, Firefox 128 or newer. If you added your own `app/views/pages/data_privacy.html.haml`, check the classes it uses against the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide), for example `shadow-sm` → `shadow-xs`, `rounded-sm` → `rounded-xs` and `outline-none` → `outline-hidden`.
 - The app no longer bundles the Inter font and uses Tailwind CSS's default sans-serif font stack, which prefers the system font of your operating system.
+- Background jobs run inside the web server process (Puma), so `rails server` also processes jobs, for example the daily expiration notifications. You do not need a separate `bin/jobs` process.
+- `@rails/ujs` is served by the app instead of being loaded from the ga.jspm.io CDN. Delete links and their confirmation dialogs no longer depend on that CDN being reachable.
+- Precompiled assets are served with a `Cache-Control` header that lets browsers cache them for one year. Their file names contain a digest, so updates are still picked up.
+- The footer of the home page shows the version passed as `CODE_VERSION` when building the Docker image. A full 40-character commit hash is shortened to 7 characters, for example with `docker build --build-arg CODE_VERSION=$(git rev-parse HEAD) .`.
+- When you build the Docker image yourself, local files such as `.env*`, uploaded files in `storage`, SQLite databases, logs and the `.git` directory are no longer copied into it.
+- Dependency upgrades, among them Puma 8, Devise 5, Haml 7, ViewComponent 4, money-rails 3, enumerize 3 and sqlite3 2.
 
 ### Fixed
 
+- Expiration notifications were not sent, because no background job process was started and the recurring job was configured in a format that Solid Queue no longer reads. They are sent daily again.
+- Requests for an unsupported locale (for example `/de/pages/home`) returned an error (500) instead of "not found" (404).
 - In dark mode, select boxes and text areas (for example the barcode type and the note of a redemption) were white with light text. They now look like the other form fields.
+- Fixed typos on the home page.
 
 ### Removed
 
 - Docker images are no longer published for `linux/arm/v7` (32-bit ARM). If you run the app on 32-bit ARM, you will not get updated images. Images for `linux/amd64` and `linux/arm64` are still available.
+
+### Security
+
+- Upgrade Rails and other dependencies (among them Rack, Nokogiri, Loofah, rails-html-sanitizer, Puma and Devise) to versions that fix known security vulnerabilities.
 
 ## [3.0.0-rc1] - 2025-06-25
 
