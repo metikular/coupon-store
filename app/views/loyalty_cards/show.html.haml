@@ -17,7 +17,7 @@
 
 - content_for :footer do
   .flex.flex-col
-    %hr.border-b-1.border-grey-support.dark:border-dark-grey-support
+    %hr.border-grey-support.dark:border-dark-grey-support
     .p-4.flex.flex-wrap.gap-6.text-xs
       = link_to t('.edit'), edit_loyalty_card_path(@loyalty_card), class: 'button text'
       = link_to t('.delete'), loyalty_card_path(@loyalty_card), method: :delete, class: 'button text', 'data-confirm': t('.delete_confirmation')

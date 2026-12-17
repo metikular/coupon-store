@@ -26,7 +26,7 @@ gem "simple_form"
 gem "solid_queue"
 gem "sqlite3", "~> 2.10"
 gem "stimulus-rails"
-gem "tailwindcss-rails"
+gem "tailwindcss-rails", "~> 4.7"
 gem "turbo-rails"
 gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]
 gem "view_component"

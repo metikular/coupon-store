@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Breaking change:** The app now expects to be served over HTTPS (`FORCE_SSL` defaults to `true`): it sends an HSTS header and marks cookies as `Secure`. If you access the app over plain HTTP, set `FORCE_SSL=false`, otherwise you cannot sign in.
 
+### Changed
+
+- Upgrade to Tailwind CSS v4. It requires Safari 16.4, Chrome 111, Firefox 128 or newer. If you added your own `app/views/pages/data_privacy.html.haml`, check the classes it uses against the [Tailwind CSS v4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide), for example `shadow-sm` → `shadow-xs`, `rounded-sm` → `rounded-xs` and `outline-none` → `outline-hidden`.
+- The app no longer bundles the Inter font and uses Tailwind CSS's default sans-serif font stack, which prefers the system font of your operating system.
+
+### Fixed
+
+- In dark mode, select boxes and text areas (for example the barcode type and the note of a redemption) were white with light text. They now look like the other form fields.
+
+### Removed
+
+- Docker images are no longer published for `linux/arm/v7` (32-bit ARM). If you run the app on 32-bit ARM, you will not get updated images. Images for `linux/amd64` and `linux/arm64` are still available.
+
 ## [3.0.0-rc1] - 2025-06-25
 
 **Breaking change:** Images are stored in the `storage` directory relative to the application directory (this would be `/app/storage` within the Docker container). Ensure that this directory is writable for the application and do not forget to back it up. When using Docker, ensure that you mount that directory as a volume.

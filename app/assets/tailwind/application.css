@@ -1,11 +1,64 @@
-@import 'components/forms';
-@import 'components/search';
-@import 'components/user_menu';
-@import 'components/barcode_scanner';
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@source "../../views/pages/data_privacy.html.haml";
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@import "./components/forms.css" layer(components);
+@import "./components/search.css" layer(components);
+@import "./components/user_menu.css" layer(components);
+@import "./components/barcode_scanner.css" layer(components);
+
+@theme {
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-400: #9ca3af;
+
+  --color-primary: #FCE57C;
+  --color-primary-dark: #FFD200;
+  --color-grey-foreground: #777777;
+  --color-grey-background: #efefef;
+  --color-grey-page: #fafafa;
+  --color-grey-support: #cccccc;
+  --color-danger: #ff8a8a;
+
+  --color-dark-primary: #FCE57C;
+  --color-dark-primary-dark: #FFD200;
+  --color-dark-grey-foreground: #f8fafc;
+  --color-dark-grey-background: #64748b;
+  --color-dark-grey-page: #475569;
+  --color-dark-grey-support: #e2e8f0;
+  --color-dark-danger: #ff8a8a;
+  --color-dark-white: #334155;
+  --color-dark-black: #f8fafc;
+  --color-dark-gray-50: #475569;
+  --color-dark-gray-100: #64748b;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  ::file-selector-button {
+    border: revert;
+    padding: revert;
+    color: revert;
+    background-color: revert;
+    border-radius: revert;
+  }
+}
 
 @layer components {
   body {
@@ -32,7 +85,7 @@
     @apply text-xl mt-4;
   }
 
-  button, input[type="submit"] {
+  button:not(:disabled), input[type="submit"]:not(:disabled) {
     @apply cursor-pointer;
   }
 
@@ -51,7 +104,7 @@
   button.secondary:hover,
   .button.secondary:hover,
   input[type="submit"]:hover:not(.text) {
-    @apply shadow;
+    @apply shadow-sm;
   }
 
   button.primary,
