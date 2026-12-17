@@ -18,6 +18,33 @@ RSpec.describe "homepage" do
       expect(page).not_to have_link I18n.t("footer.data_privacy")
     end
 
+    context "with a code version" do
+      before do
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("CODE_VERSION").and_return("abc1234")
+      end
+
+      it "shows it in the footer" do
+        visit root_path
+
+        expect(page).to have_css "footer #code-version", text: "abc1234"
+      end
+    end
+
+    context "without a code version" do
+      before do
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("CODE_VERSION").and_return(nil)
+      end
+
+      it "renders the footer without a version line" do
+        visit root_path
+
+        expect(page).to have_css "footer", text: I18n.t("footer.made_by_metikular")
+        expect(page).not_to have_css "#code-version"
+      end
+    end
+
     context "with a data privacy" do
       before do
         allow_any_instance_of(ActionView::LookupContext).to receive(:exists?).with("data_privacy", "pages").and_return(true)
