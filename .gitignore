@@ -38,4 +38,3 @@ app/views/pages/data_privacy.html.haml
 db/development.sqlite3*
 
 coverage/
-/REVISION

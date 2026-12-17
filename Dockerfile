@@ -13,15 +13,9 @@ ADD Gemfile Gemfile.lock .ruby-version /app/
 RUN bundle config set --local without 'development test'; bundle install
 
 ARG CODE_VERSION
-ENV CODE_VERSION=${CODE_VERSION}
-ARG GIT_SHA
+ENV CODE_VERSION=${CODE_VERSION:-development}
 
 COPY . /app
-RUN if [ -n "$GIT_SHA" ]; then \
-      echo "$GIT_SHA" > REVISION; \
-    else \
-      git rev-parse HEAD > REVISION 2>/dev/null || rm -f REVISION; \
-    fi
 RUN bin/rails assets:precompile
 
 COPY entrypoint.sh /usr/bin/

@@ -20,7 +20,8 @@ RSpec.describe "homepage" do
 
     context "with a code version" do
       before do
-        allow(CodeVersion).to receive(:current).and_return("abc1234")
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("CODE_VERSION").and_return("abc1234")
       end
 
       it "shows it in the footer" do
@@ -32,7 +33,8 @@ RSpec.describe "homepage" do
 
     context "without a code version" do
       before do
-        allow(CodeVersion).to receive(:current).and_return(nil)
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("CODE_VERSION").and_return(nil)
       end
 
       it "renders the footer without a version line" do
