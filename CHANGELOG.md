@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-19
+
 **Breaking change:** The app now expects to be served over HTTPS (`FORCE_SSL` defaults to `true`): it sends an HSTS header and marks cookies as `Secure`. If you access the app over plain HTTP, set `FORCE_SSL=false`, otherwise you cannot sign in.
 
 ### Added
